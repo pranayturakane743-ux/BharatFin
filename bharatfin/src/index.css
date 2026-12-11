@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-navy-950: #0D1B2E;
+  --color-navy-900: #152742;
+  --color-navy-850: #1D3456;
+  --color-navy-800: #26426B;
+  --color-saffron: #EA580C;
+  --color-saffron-soft: #FF9933;
+  --color-emerald-in: #047857;
+  --color-emerald-bright: #10B981;
+  --color-gold: #D4AF37;
+  --color-ivory: #F4F7FB;
+  --color-slate-muted: #475569;
+}
+
+:root {
+  --bf-canvas: #F3F6FB;
+  --bf-canvas-alt: #E9EFF8;
+  --bf-surface: #FFFFFF;
+  --bf-elevated: #F8FAFC;
+  --bf-sidebar: #FFFFFF;
+  --bf-ink: #0F172A;
+  --bf-muted: #475569;
+  --bf-subtle: #64748B;
+  --bf-border: #D9E2EF;
+  --bf-border-strong: #BBD0E8;
+  --bf-saffron: #EA580C;
+  --bf-saffron-cta: #EA580C;
+  --bf-saffron-cta-ink: #FFFFFF;
+  --bf-saffron-soft: #FFF3E8;
+  --bf-emerald: #047857;
+  --bf-emerald-soft: #ECFDF5;
+  --bf-gold: #B45309;
+  --bf-gold-soft: #FEF8E6;
+  --bf-indigo: #1D4ED8;
+  --bf-indigo-soft: #EFF6FF;
+  --bf-danger: #DC2626;
+  --bf-danger-soft: #FEF2F2;
+  --bf-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  --bf-chart-grid: #E2E8F0;
+  --bf-chart-axis: #475569;
+  --bf-tooltip-bg: #FFFFFF;
+  --bf-tooltip-border: #CBD5E1;
+}
+
+.dark {
+  --bf-canvas: #0D1B2E;
+  --bf-canvas-alt: #12243D;
+  --bf-surface: #162944;
+  --bf-elevated: #1D3557;
+  --bf-sidebar: #112138;
+  --bf-ink: #F8FAFC;
+  --bf-muted: #CBD5E1;
+  --bf-subtle: #94A3B8;
+  --bf-border: rgba(148, 163, 184, 0.22);
+  --bf-border-strong: rgba(148, 163, 184, 0.36);
+  --bf-saffron: #FF9933;
+  --bf-saffron-cta: #FF9933;
+  --bf-saffron-cta-ink: #0B1526;
+  --bf-saffron-soft: rgba(255, 153, 51, 0.14);
+  --bf-emerald: #34D399;
+  --bf-emerald-soft: rgba(16, 185, 129, 0.14);
+  --bf-gold: #E8C55A;
+  --bf-gold-soft: rgba(212, 175, 55, 0.15);
+  --bf-indigo: #60A5FA;
+  --bf-indigo-soft: rgba(96, 165, 250, 0.14);
+  --bf-danger: #F87171;
+  --bf-danger-soft: rgba(248, 113, 113, 0.14);
+  --bf-shadow: 0 2px 10px rgba(3, 10, 22, 0.35), 0 12px 28px -14px rgba(3, 10, 22, 0.55);
+  --bf-chart-grid: rgba(148, 163, 184, 0.16);
+  --bf-chart-axis: #CBD5E1;
+  --bf-tooltip-bg: #102138;
+  --bf-tooltip-border: rgba(148, 163, 184, 0.28);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bf-canvas);
+    color: var(--bf-ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bf-canvas);
+    color: var(--bf-ink);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Soft luminous canvas atmosphere for excellent visual depth & interactivity */
+.bf-canvas-bg {
+  background-color: var(--bf-canvas);
+  background-image:
+    radial-gradient(900px circle at 6% -6%, rgba(234, 88, 12, 0.08), transparent 55%),
+    radial-gradient(820px circle at 94% 4%, rgba(29, 78, 216, 0.08), transparent 55%),
+    radial-gradient(700px circle at 52% 100%, rgba(4, 120, 87, 0.06), transparent 60%);
+}
+
+.dark .bf-canvas-bg {
+  background-color: var(--bf-canvas);
+  background-image:
+    radial-gradient(900px circle at 8% -4%, rgba(255, 153, 51, 0.11), transparent 52%),
+    radial-gradient(880px circle at 92% 6%, rgba(56, 189, 248, 0.11), transparent 54%),
+    radial-gradient(720px circle at 50% 100%, rgba(16, 185, 129, 0.08), transparent 58%);
+}
+
+.bf-card {
+  background-color: var(--bf-surface);
+  border: 1px solid var(--bf-border);
+  box-shadow: var(--bf-shadow);
+}
+
+.bf-card-interactive {
+  background-color: var(--bf-surface);
+  border: 1px solid var(--bf-border);
+  box-shadow: var(--bf-shadow);
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.bf-card-interactive:hover {
+  border-color: var(--bf-border-strong);
+  transform: translateY(-2px);
+}
+
+.bf-input {
+  background-color: var(--bf-elevated);
+  border: 1px solid var(--bf-border);
+  color: var(--bf-ink);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.bf-input:focus {
+  outline: none;
+  border-color: var(--bf-saffron);
+  box-shadow: 0 0 0 3px var(--bf-saffron-soft);
+}
+
+/* Custom subtle scrollbars adapting cleanly to Light & Dark themes */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bf-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bf-border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bf-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  aside,
+  header {
+    display: none !important;
+  }
+  body,
+  html {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+}
