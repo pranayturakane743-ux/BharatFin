@@ -1,0 +1,6 @@
+{
+  "name": "BharatFin",
+  "description": "AI-powered Indian financial intelligence platform unifying fraud detection, wealth analytics, expense intelligence, credit risk assessment, and financial distress early warning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

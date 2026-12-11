@@ -1,0 +1,648 @@
+{
+  "metadata": {
+    "datasetName": "Financial_AI_Final_Dataset_300_People.csv",
+    "totalRecords": 1800,
+    "uniqueCustomers": 300,
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "trainedAt": "2026-12-09T15:01:04.877Z",
+    "splitNote": "Classification models evaluated on unseen 60-customer grouped holdout (360 rows); regression/forecasting models evaluated on chronological 2025–2026 holdout (600 rows)."
+  },
+  "finguard": {
+    "target": "fraud_flag",
+    "features": [
+      "transactions_per_month",
+      "avg_transaction_amount",
+      "account_balance",
+      "monthly_income",
+      "emp_self_employed",
+      "emp_business"
+    ],
+    "positiveRatePct": 2.67,
+    "limitationDisclosure": "Customer-period fraud risk model trained on customer-year aggregates (1,800 records). Full transaction-level fraud detection requires individual transaction event feeds.",
+    "logisticModel": {
+      "weights": [
+        0.090444,
+        -0.191204,
+        0.153545,
+        0.02508,
+        -0.00632,
+        -0.24999
+      ],
+      "bias": -0.046546,
+      "scaler": {
+        "means": [
+          37.710417,
+          1301.230189,
+          180126.728217,
+          46251.621495,
+          0.270833,
+          0.133333
+        ],
+        "stds": [
+          11.496565,
+          789.887662,
+          139591.279553,
+          22401.200416,
+          0.44439,
+          0.339935
+        ]
+      },
+      "featureNames": [
+        "transactions_per_month",
+        "avg_transaction_amount",
+        "account_balance",
+        "monthly_income",
+        "emp_self_employed",
+        "emp_business"
+      ],
+      "threshold": 0.5
+    },
+    "metrics": {
+      "logisticRegression": {
+        "accuracy": 0.5611,
+        "precision": 0.0194,
+        "recall": 0.3333,
+        "f1": 0.0366,
+        "rocAuc": 0.4748,
+        "prAuc": 0.0303,
+        "threshold": 0.5,
+        "confusionMatrix": {
+          "tp": 3,
+          "fp": 152,
+          "tn": 199,
+          "fn": 6
+        }
+      },
+      "randomForest": {
+        "accuracy": 0.9667,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "rocAuc": 0.5518,
+        "prAuc": 0.0985,
+        "threshold": 0.55,
+        "confusionMatrix": {
+          "tp": 0,
+          "fp": 3,
+          "tn": 348,
+          "fn": 9
+        }
+      },
+      "xgboost": {
+        "accuracy": 0.975,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "rocAuc": 0.447,
+        "prAuc": 0.025,
+        "threshold": 0.15,
+        "confusionMatrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 351,
+          "fn": 9
+        }
+      }
+    }
+  },
+  "wealthwise": {
+    "target": "account_balance",
+    "features": [
+      "monthly_income",
+      "monthly_savings",
+      "savings_rate",
+      "age",
+      "dependents",
+      "emp_self_employed",
+      "emp_business"
+    ],
+    "limitationDisclosure": "Development dataset captures income, savings, and account balances without individual asset holdings or market return histories. Investment portfolio tracking remains an extensible user module.",
+    "linearModel": {
+      "weights": [
+        74989.6992,
+        21092.8261,
+        -14573.4295,
+        313.1403,
+        4834.1549,
+        -646.4193,
+        -6425.6817
+      ],
+      "bias": 176441.9435,
+      "scaler": {
+        "means": [
+          45539.4627,
+          9724.683,
+          0.2118,
+          37.4067,
+          1.4433,
+          0.25,
+          0.1467
+        ],
+        "stds": [
+          22558.2804,
+          7737.1917,
+          0.1168,
+          10.5828,
+          1.2464,
+          0.433,
+          0.3538
+        ]
+      },
+      "featureNames": [
+        "monthly_income",
+        "monthly_savings",
+        "savings_rate",
+        "age",
+        "dependents",
+        "emp_self_employed",
+        "emp_business"
+      ]
+    },
+    "regressionMetrics": {
+      "linearRegression": {
+        "mae": 84172.98,
+        "rmse": 107557.04,
+        "r2": 0.3733
+      },
+      "randomForestRegression": {
+        "mae": 86476.48,
+        "rmse": 112703.03,
+        "r2": 0.3119
+      }
+    },
+    "segmentation": {
+      "features": [
+        "monthly_income",
+        "monthly_savings",
+        "account_balance",
+        "savings_rate"
+      ],
+      "k": 4,
+      "silhouetteScore": 0.2947,
+      "scaler": {
+        "means": [
+          45539.4627,
+          9601.8802,
+          176552.8729,
+          0.209
+        ],
+        "stds": [
+          22558.2804,
+          7745.6354,
+          138347.647,
+          0.1183
+        ]
+      },
+      "clusters": [
+        {
+          "clusterId": 1,
+          "count": 465,
+          "avgIncome": 25763.25,
+          "avgSavings": 2615.95,
+          "avgBalance": 80028.3,
+          "avgSavingsRate": 11,
+          "stdCentroid": [
+            -0.8767,
+            -0.9019,
+            -0.6977,
+            -0.83
+          ],
+          "label": "Foundational Builders"
+        },
+        {
+          "clusterId": 3,
+          "count": 515,
+          "avgIncome": 33615.44,
+          "avgSavings": 9636.38,
+          "avgBalance": 92304.7,
+          "avgSavingsRate": 30,
+          "stdCentroid": [
+            -0.5286,
+            0.0045,
+            -0.609,
+            0.7472
+          ],
+          "label": "Steady Accumulators"
+        },
+        {
+          "clusterId": 0,
+          "count": 442,
+          "avgIncome": 60756.03,
+          "avgSavings": 6957.62,
+          "avgBalance": 277273.36,
+          "avgSavingsRate": 12,
+          "stdCentroid": [
+            0.6745,
+            -0.3414,
+            0.728,
+            -0.7633
+          ],
+          "label": "Growth Savers"
+        },
+        {
+          "clusterId": 2,
+          "count": 378,
+          "avgIncome": 68320.1,
+          "avgSavings": 21240.65,
+          "avgBalance": 292302.28,
+          "avgSavingsRate": 32,
+          "stdCentroid": [
+            1.0099,
+            1.5026,
+            0.8367,
+            0.8956
+          ],
+          "label": "Affluent Reserve Tier"
+        }
+      ]
+    }
+  },
+  "spendsmart": {
+    "target": "next_year_total_monthly_expenses",
+    "features": [
+      "monthly_income",
+      "rent",
+      "groceries",
+      "transport",
+      "utilities",
+      "entertainment",
+      "loan_emi"
+    ],
+    "linearForecastModel": {
+      "weights": [
+        16304.014,
+        1124.8941,
+        108.2762,
+        85.39,
+        399.921,
+        87.8879,
+        -529.0088
+      ],
+      "bias": 35686.0362,
+      "scaler": {
+        "means": [
+          45539.4627,
+          12042.3351,
+          5544.9604,
+          3223.9531,
+          2271.2767,
+          2735.4502,
+          10165.5968
+        ],
+        "stds": [
+          22558.2804,
+          6558.521,
+          3264.5452,
+          1910.8261,
+          1351.6204,
+          1994.5538,
+          7019.6102
+        ]
+      },
+      "featureNames": [
+        "monthly_income",
+        "rent",
+        "groceries",
+        "transport",
+        "utilities",
+        "entertainment",
+        "loan_emi"
+      ]
+    },
+    "forecastMetrics": {
+      "linearRegression": {
+        "mae": 4926.78,
+        "rmse": 6898.05,
+        "r2": 0.8694
+      },
+      "randomForestRegression": {
+        "mae": 5045.72,
+        "rmse": 7036.94,
+        "r2": 0.8641
+      }
+    },
+    "segmentation": {
+      "features": [
+        "total_monthly_expenses",
+        "discretionary_spending",
+        "savings_rate",
+        "monthly_income"
+      ],
+      "k": 4,
+      "silhouetteScore": 0.2866,
+      "scaler": {
+        "means": [
+          35979.7922,
+          2734.1265,
+          0.209,
+          45539.4627
+        ],
+        "stds": [
+          18983.2609,
+          2016.4599,
+          0.1183,
+          22558.2804
+        ]
+      },
+      "clusters": [
+        {
+          "clusterId": 1,
+          "count": 431,
+          "avgExpenses": 17121.09,
+          "avgDiscretionary": 1163.36,
+          "avgSavingsRate": 31,
+          "avgIncome": 25170.25,
+          "stdCentroid": [
+            -0.9934,
+            -0.779,
+            0.8263,
+            -0.903
+          ],
+          "label": "Frugal Essentials"
+        },
+        {
+          "clusterId": 3,
+          "count": 472,
+          "avgExpenses": 26351.43,
+          "avgDiscretionary": 1770.53,
+          "avgSavingsRate": 10,
+          "avgIncome": 29482.55,
+          "stdCentroid": [
+            -0.5072,
+            -0.4779,
+            -0.9182,
+            -0.7118
+          ],
+          "label": "Balanced Household"
+        },
+        {
+          "clusterId": 0,
+          "count": 554,
+          "avgExpenses": 42085.99,
+          "avgDiscretionary": 3039.44,
+          "avgSavingsRate": 27,
+          "avgIncome": 58209.06,
+          "stdCentroid": [
+            0.3217,
+            0.1514,
+            0.5257,
+            0.5616
+          ],
+          "label": "Lifestyle Active"
+        },
+        {
+          "clusterId": 2,
+          "count": 343,
+          "avgExpenses": 63063.93,
+          "avgDiscretionary": 5540.76,
+          "avgSavingsRate": 14,
+          "avgIncome": 72766.98,
+          "stdCentroid": [
+            1.4267,
+            1.3919,
+            -0.6238,
+            1.207
+          ],
+          "label": "High-Outflow Tier"
+        }
+      ]
+    }
+  },
+  "loanpredict": {
+    "target": "loan_approval_status",
+    "features": [
+      "age",
+      "monthly_income",
+      "credit_score",
+      "dependents",
+      "loan_emi",
+      "emi_to_income",
+      "emp_self_employed",
+      "emp_business"
+    ],
+    "excludedLeakageColumns": [
+      "loan_risk_score",
+      "loan_risk_category",
+      "customer_id",
+      "name"
+    ],
+    "limitationDisclosure": "Leakage-free credit readiness classifier evaluated on unseen customers. Advisory decision support only—final underwriting requires regulated human review.",
+    "logisticModel": {
+      "weights": [
+        -0.109726,
+        0.504003,
+        1.915109,
+        -0.025037,
+        -0.278586,
+        -1.12856,
+        -0.092754,
+        -0.113845
+      ],
+      "bias": 0.077861,
+      "scaler": {
+        "means": [
+          37.5875,
+          46251.621495,
+          695.234187,
+          1.45,
+          10301.214635,
+          0.2246,
+          0.270833,
+          0.133333
+        ],
+        "stds": [
+          10.370664,
+          22401.200416,
+          82.054111,
+          1.240632,
+          6967.112378,
+          0.097382,
+          0.44439,
+          0.339935
+        ]
+      },
+      "featureNames": [
+        "age",
+        "monthly_income",
+        "credit_score",
+        "dependents",
+        "loan_emi",
+        "emi_to_income",
+        "emp_self_employed",
+        "emp_business"
+      ],
+      "threshold": 0.3
+    },
+    "metrics": {
+      "logisticRegression": {
+        "accuracy": 0.8222,
+        "precision": 0.8046,
+        "recall": 0.9417,
+        "f1": 0.8678,
+        "rocAuc": 0.8905,
+        "prAuc": 0.923,
+        "threshold": 0.3,
+        "confusionMatrix": {
+          "tp": 210,
+          "fp": 51,
+          "tn": 86,
+          "fn": 13
+        }
+      },
+      "randomForest": {
+        "accuracy": 0.9167,
+        "precision": 0.9447,
+        "recall": 0.9193,
+        "f1": 0.9318,
+        "rocAuc": 0.9772,
+        "prAuc": 0.9857,
+        "threshold": 0.6,
+        "confusionMatrix": {
+          "tp": 205,
+          "fp": 12,
+          "tn": 125,
+          "fn": 18
+        }
+      },
+      "xgboost": {
+        "accuracy": 0.9111,
+        "precision": 0.893,
+        "recall": 0.9731,
+        "f1": 0.9313,
+        "rocAuc": 0.97,
+        "prAuc": 0.9792,
+        "threshold": 0.5,
+        "confusionMatrix": {
+          "tp": 217,
+          "fp": 26,
+          "tn": 111,
+          "fn": 6
+        }
+      }
+    },
+    "riskCategoryMulticlass": {
+      "accuracy": 0.9417,
+      "macroF1": 0.6286,
+      "perClassF1": {
+        "Low Risk": 0.9459,
+        "Medium Risk": 0.9398,
+        "High Risk": 0
+      }
+    }
+  },
+  "crisis": {
+    "target": "financial_crisis_flag",
+    "features": [
+      "monthly_income",
+      "monthly_savings",
+      "account_balance",
+      "total_monthly_expenses",
+      "loan_emi",
+      "emi_to_income",
+      "savings_rate",
+      "balance_to_income"
+    ],
+    "positiveRatePct": 5.06,
+    "limitationDisclosure": "Class-weighted distress classifier calibrated on customer-grouped holdout data. Early warning indicator only; not formal solvency or bankruptcy certification.",
+    "logisticModel": {
+      "weights": [
+        -0.276041,
+        -0.353487,
+        -0.372924,
+        0.068906,
+        0.581051,
+        1.133137,
+        -0.997176,
+        -0.374971
+      ],
+      "bias": -2.304098,
+      "scaler": {
+        "means": [
+          46251.621495,
+          9728.392032,
+          180126.728217,
+          36565.728021,
+          10301.214635,
+          0.2246,
+          0.207804,
+          3.874203
+        ],
+        "stds": [
+          22401.200416,
+          7747.672004,
+          139591.279553,
+          18743.671333,
+          6967.112378,
+          0.097382,
+          0.116613,
+          2.126003
+        ]
+      },
+      "featureNames": [
+        "monthly_income",
+        "monthly_savings",
+        "account_balance",
+        "total_monthly_expenses",
+        "loan_emi",
+        "emi_to_income",
+        "savings_rate",
+        "balance_to_income"
+      ],
+      "threshold": 0.75
+    },
+    "metrics": {
+      "logisticRegression": {
+        "accuracy": 0.8861,
+        "precision": 0.3,
+        "recall": 0.7143,
+        "f1": 0.4225,
+        "rocAuc": 0.9239,
+        "prAuc": 0.3758,
+        "threshold": 0.75,
+        "confusionMatrix": {
+          "tp": 15,
+          "fp": 35,
+          "tn": 304,
+          "fn": 6
+        }
+      },
+      "randomForest": {
+        "accuracy": 0.9611,
+        "precision": 0.8889,
+        "recall": 0.381,
+        "f1": 0.5333,
+        "rocAuc": 0.9354,
+        "prAuc": 0.6136,
+        "threshold": 0.75,
+        "confusionMatrix": {
+          "tp": 8,
+          "fp": 1,
+          "tn": 338,
+          "fn": 13
+        }
+      },
+      "xgboost": {
+        "accuracy": 0.9722,
+        "precision": 1,
+        "recall": 0.5238,
+        "f1": 0.6875,
+        "rocAuc": 0.9527,
+        "prAuc": 0.733,
+        "threshold": 0.3,
+        "confusionMatrix": {
+          "tp": 11,
+          "fp": 0,
+          "tn": 339,
+          "fn": 10
+        }
+      }
+    }
+  }
+}
